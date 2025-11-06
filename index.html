@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtakuBoxd - Discover Anime</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/auth-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="sakura"></div>
+        <div class="sakura"></div>
+        <div class="sakura"></div>
+        <div class="sakura"></div>
+        <div class="sakura"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-play-circle"></i>
+                <span>OtakuBoxd</span>
+            </a>
+            
+            <!-- Global Search Bar -->
+            <div class="nav-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="global-search" placeholder="Search anime..." class="search-input">
+                    <div class="search-suggestions" id="search-suggestions"></div>
+                </div>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="search.html" class="nav-btn">
+                    <i class="fas fa-compass"></i>
+                    <span>Explore</span>
+                </a>
+                <a href="mylist.html" class="nav-btn">
+                    <i class="fas fa-heart"></i>
+                    <span>My List</span>
+                </a>
+                <a href="profile.html" class="nav-btn">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <div class="nav-profile">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+            
+            <ul class="nav-menu mobile-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="search.html" class="nav-link">Explore</a></li>
+                <li><a href="mylist.html" class="nav-link">My List</a></li>
+            </ul>
+            
+            <div class="mobile-menu-toggle" id="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Your Anime Journey Starts Here</span>
+                    </div>
+                    <h1 class="hero-title">Discover & Track Your Favorite Anime</h1>
+                    <p class="hero-description">Join thousands of anime fans in tracking, rating, and discovering amazing series. Build your personal anime collection today.</p>
+                    <div class="hero-actions">
+                        <button class="btn-primary" onclick="window.location.href='search.html'">
+                            <i class="fas fa-search"></i>
+                            Start Exploring
+                        </button>
+                        <button class="btn-secondary" onclick="showRandomAnime()">
+                            <i class="fas fa-shuffle"></i>
+                            Random Anime
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="floating-image-container">
+                        <div class="floating-image" onclick="navigateToFeatured()">
+                            <img src="" alt="Featured Anime" id="featured-img">
+                            <div class="image-glow"></div>
+                        </div>
+                        <div class="floating-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section class="anime-section trending-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-fire trending-icon"></i>
+                    Trending Now
+                </h2>
+            </div>
+            <div class="trending-container" id="trending-container">
+                <!-- Trending anime will be populated here -->
+            </div>
+        </section>
+
+        <!-- Popular Anime Section -->
+        <section class="anime-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    Popular Anime
+                </h2>
+            </div>
+            <div class="anime-grid" id="popular-grid">
+                <!-- Popular anime will be populated here -->
+            </div>
+        </section>
+
+        <!-- Airing Anime Section -->
+        <section class="anime-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-broadcast-tower"></i>
+                    Currently Airing
+                </h2>
+            </div>
+            <div class="anime-grid" id="airing-grid">
+                <!-- Airing anime will be populated here -->
+            </div>
+        </section>
+    </main>
+
+
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="auth-close" onclick="hideAuthModal()">&times;</span>
+            
+            <!-- Sign In Form -->
+            <form id="signin-form" class="auth-form">
+                <h2>Sign In</h2>
+                <input type="email" id="signin-email" placeholder="Email" required>
+                <input type="password" id="signin-password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Sign In</button>
+                <p>Don't have an account? <a href="#" onclick="switchAuthMode('signup')">Sign Up</a></p>
+            </form>
+            
+            <!-- Sign Up Form -->
+            <form id="signup-form" class="auth-form" style="display: none;">
+                <h2>Sign Up</h2>
+                <input type="text" id="signup-username" placeholder="Username" required>
+                <input type="email" id="signup-email" placeholder="Email" required>
+                <input type="password" id="signup-password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Sign Up</button>
+                <p>Already have an account? <a href="#" onclick="switchAuthMode('signin')">Sign In</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+    <!-- Firebase CDN -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/user-service.js"></script>
+    
+    <script>
+        // Initialize Firebase after CDN loads
+        window.addEventListener('load', () => {
+            if (typeof firebase !== 'undefined') {
+                initFirebase();
+            }
+        });
+    </script>
+</body>
+</html>

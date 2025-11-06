@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - OtakuBoxd</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/auth-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-play-circle"></i>
+                <span>OtakuBoxd</span>
+            </a>
+            
+            <div class="nav-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="global-search" placeholder="Search anime or users..." class="search-input">
+                    <div class="search-suggestions" id="search-suggestions"></div>
+                </div>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="search.html" class="nav-btn">
+                    <i class="fas fa-compass"></i>
+                    <span>Explore</span>
+                </a>
+                <a href="mylist.html" class="nav-btn">
+                    <i class="fas fa-heart"></i>
+                    <span>My List</span>
+                </a>
+                <div class="nav-profile">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Content -->
+    <main class="profile-main">
+        <div class="profile-container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img id="profile-avatar" src="" alt="Profile Avatar">
+                </div>
+                <div class="profile-info">
+                    <h1 id="profile-username">Loading...</h1>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-number" id="anime-count">0</span>
+                            <span class="stat-label">Anime</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="followers-count">0</span>
+                            <span class="stat-label">Followers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="following-count">0</span>
+                            <span class="stat-label">Following</span>
+                        </div>
+                    </div>
+                    <div class="profile-actions" id="profile-actions">
+                        <!-- Follow/Unfollow button will be added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Search -->
+            <div class="user-search-section">
+                <div class="search-header">
+                    <h2>Find Users</h2>
+                    <div class="user-search-container">
+                        <input type="text" id="user-search" placeholder="Search by username...">
+                        <button onclick="searchUsers()"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="user-results" id="user-results"></div>
+            </div>
+
+            <!-- Anime List -->
+            <div class="profile-content">
+                <div class="content-tabs">
+                    <button class="tab-btn active" onclick="showTab('anime-list')">Anime List</button>
+                    <button class="tab-btn" onclick="showTab('watching')">Watching</button>
+                    <button class="tab-btn" onclick="showTab('completed')">Completed</button>
+                    <button class="tab-btn" onclick="showTab('plan-to-watch')">Plan to Watch</button>
+                </div>
+                
+                <div class="tab-content active" id="anime-list">
+                    <div class="anime-grid" id="profile-anime-grid">
+                        <!-- User's anime list will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="watching">
+                    <div class="anime-grid" id="watching-grid"></div>
+                </div>
+                
+                <div class="tab-content" id="completed">
+                    <div class="anime-grid" id="completed-grid"></div>
+                </div>
+                
+                <div class="tab-content" id="plan-to-watch">
+                    <div class="anime-grid" id="plan-to-watch-grid"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase CDN -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/user-service.js"></script>
+    <script src="js/profile.js"></script>
+    
+    <script>
+        window.addEventListener('load', () => {
+            if (typeof firebase !== 'undefined') {
+                initFirebase();
+            }
+        });
+    </script>
+</body>
+</html>

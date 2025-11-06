@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtakuBoxd Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #0f172a; color: white; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #334155; border-radius: 5px; }
+        .success { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
+        .error { border-color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+        button { padding: 10px 20px; margin: 5px; background: #6366f1; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>OtakuBoxd Firebase Test</h1>
+    
+    <div class="test">
+        <h3>1. Firebase Connection</h3>
+        <button onclick="testFirebase()">Test Firebase</button>
+        <div id="firebase-result"></div>
+    </div>
+    
+    <div class="test">
+        <h3>2. API Connection</h3>
+        <button onclick="testAPI()">Test Anime API</button>
+        <div id="api-result"></div>
+    </div>
+    
+    <div class="test">
+        <h3>3. Auth Service</h3>
+        <button onclick="testAuth()">Test Auth Service</button>
+        <div id="auth-result"></div>
+    </div>
+
+    <script type="module">
+        import { auth, db } from './js/firebase-config.js';
+        
+        window.testFirebase = () => {
+            const result = document.getElementById('firebase-result');
+            if (auth && db) {
+                result.innerHTML = '<span style="color: #10b981;">✓ Firebase initialized successfully</span>';
+                result.parentElement.classList.add('success');
+            } else {
+                result.innerHTML = '<span style="color: #ef4444;">✗ Firebase initialization failed</span>';
+                result.parentElement.classList.add('error');
+            }
+        };
+        
+        window.testAPI = async () => {
+            const result = document.getElementById('api-result');
+            try {
+                const response = await fetch('https://api.jikan.moe/v4/anime/1');
+                if (response.ok) {
+                    result.innerHTML = '<span style="color: #10b981;">✓ Anime API working</span>';
+                    result.parentElement.classList.add('success');
+                } else {
+                    throw new Error('API request failed');
+                }
+            } catch (error) {
+                result.innerHTML = '<span style="color: #ef4444;">✗ API connection failed</span>';
+                result.parentElement.classList.add('error');
+            }
+        };
+        
+        window.testAuth = () => {
+            const result = document.getElementById('auth-result');
+            if (window.authService) {
+                result.innerHTML = '<span style="color: #10b981;">✓ Auth service loaded</span>';
+                result.parentElement.classList.add('success');
+            } else {
+                result.innerHTML = '<span style="color: #ef4444;">✗ Auth service not found</span>';
+                result.parentElement.classList.add('error');
+            }
+        };
+    </script>
+    
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/user-service.js"></script>
+</body>
+</html>

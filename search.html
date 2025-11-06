@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtakuBoxd - Search</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/auth-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-play-circle"></i>
+                <span>OtakuBoxd</span>
+            </a>
+            
+            <div class="nav-search">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="global-search" placeholder="Search anime..." class="search-input">
+                </div>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="search.html" class="nav-btn">
+                    <i class="fas fa-compass"></i>
+                    <span>Explore</span>
+                </a>
+                <a href="mylist.html" class="nav-btn">
+                    <i class="fas fa-heart"></i>
+                    <span>My List</span>
+                </a>
+                <a href="profile.html" class="nav-btn">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <div class="nav-profile">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+            
+            <ul class="nav-menu mobile-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="search.html" class="nav-link active">Explore</a></li>
+                <li><a href="mylist.html" class="nav-link">My List</a></li>
+            </ul>
+            
+            <div class="mobile-menu-toggle" id="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Top Anime Section -->
+        <section class="anime-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-fire"></i>
+                    Top Anime
+                </h2>
+            </div>
+            <div class="anime-grid" id="top-anime-grid">
+                <!-- Top anime will be populated here -->
+            </div>
+        </section>
+
+        <!-- Popular Anime Section -->
+        <section class="anime-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    Most Popular
+                </h2>
+            </div>
+            <div class="anime-grid" id="popular-anime-grid">
+                <!-- Popular anime will be populated here -->
+            </div>
+        </section>
+
+        <!-- Airing Anime Section -->
+        <section class="anime-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-broadcast-tower"></i>
+                    Currently Airing
+                </h2>
+            </div>
+            <div class="anime-grid" id="airing-anime-grid">
+                <!-- Airing anime will be populated here -->
+            </div>
+        </section>
+
+        <!-- Search Results Section (hidden by default) -->
+        <section class="anime-section" id="search-results-section" style="display: none;">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-search"></i>
+                    Search Results
+                </h2>
+            </div>
+            <div class="anime-grid" id="search-results">
+                <!-- Search results will appear here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="auth-close" onclick="hideAuthModal()">&times;</span>
+            
+            <form id="signin-form" class="auth-form">
+                <h2>Sign In</h2>
+                <input type="email" id="signin-email" placeholder="Email" required>
+                <input type="password" id="signin-password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Sign In</button>
+                <p>Don't have an account? <a href="#" onclick="switchAuthMode('signup')">Sign Up</a></p>
+            </form>
+            
+            <form id="signup-form" class="auth-form" style="display: none;">
+                <h2>Sign Up</h2>
+                <input type="text" id="signup-username" placeholder="Username" required>
+                <input type="email" id="signup-email" placeholder="Email" required>
+                <input type="password" id="signup-password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Sign Up</button>
+                <p>Already have an account? <a href="#" onclick="switchAuthMode('signin')">Sign In</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/search.js"></script>
+    <!-- Firebase CDN -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/user-service.js"></script>
+    
+    <script>
+        window.addEventListener('load', () => {
+            if (typeof firebase !== 'undefined') {
+                initFirebase();
+            }
+        });
+    </script>
+</body>
+</html>
